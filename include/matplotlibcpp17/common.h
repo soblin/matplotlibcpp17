@@ -6,7 +6,11 @@
     obj##_attr = mod.attr(#obj);                                               \
   } while (0)
 
+#ifdef _MSC_VER
+#define DECL_STRUCT_ATTR
+#else
 #define DECL_STRUCT_ATTR __attribute__((visibility("hidden")))
+#endif
 
 #include <iostream>
 #include <utility>
